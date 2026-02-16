@@ -8,7 +8,7 @@ import ru.yandex.qatools.ashot.Screenshot;
 import ru.yandex.qatools.ashot.shooting.ShootingStrategies;
 import utils.ConfigReader;
 import utils.DriverManager;
-import utils.EmailReportSender;
+//import utils.EmailReportSender;
 
 // adjust as needed
 import org.openqa.selenium.*;
