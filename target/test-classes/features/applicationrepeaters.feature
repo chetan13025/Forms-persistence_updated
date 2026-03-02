@@ -1,7 +1,7 @@
 Feature: ApplicationRepeaters API testing
 
   @ApplicationRepeaters
-  Scenario: To verify that creating new ApplicationRepeaters
+  Scenario: To verify that POST rwquest new ApplicationRepeaters should create
     Given I generate request body using "generateApplicationRepeaters"
     When I send a "POST" request to endpoint "/applicationRepeaters"
     Then I capture DB snapshot for collection "applicationRepeater"
@@ -9,7 +9,7 @@ Feature: ApplicationRepeaters API testing
     Then Validate API DB for db "form-persistence_piqa" collection "applicationRepeater" excludingEverywhere "_class,_links.applicationRepeater.href,_links.self.href,applicationrepeaterid" excludeFromRequest "id,_id,deleted,createDate"
 
   @ApplicationRepeaters
-  Scenario: To verify that fetched all data
+  Scenario: To verify that GET requestfetched all data
     When I send a "GETALL" request to endpoint "/applicationRepeaters"
     Then The response status code should be 200
 

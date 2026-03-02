@@ -4,7 +4,7 @@ Feature: ApplicationPermission API testing
 
 
 @ApplicationPermission
-Scenario: To verify that creating new ApplicationPermission
+Scenario: To verify that POST request new ApplicationPermission should create
 Given I generate request body using "generateApplicationPermission"
 When I send a "POST" request to endpoint "/applicationPermissions"
 Then I capture DB snapshot for collection "applicationPermission"
@@ -12,7 +12,7 @@ Then The response status code should be 201
 Then Validate API DB for db "form-persistence_piqa" collection "applicationPermission" excludingEverywhere "_class,_links.applicationpermission.href,_links.self.href,permissionid" excludeFromRequest "id,_id,deleted,createDate,lastUpdate,applicationupdateddate"
 
 @ApplicationPermission
-Scenario: To verify that fetched all data
+Scenario: To verify that GET request  fetched all data
 When I send a "GETALL" request to endpoint "/applicationPermissions"
 Then The response status code should be 200
 

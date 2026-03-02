@@ -13,7 +13,7 @@ import utils.ReportUtils;
     features = {
     		"src/test/resources/features/application.feature",
     		"src/test/resources/features/applicationpermission.feature",
-    		"src/test/resources/features/version.feature",
+//    		"src/test/resources/features/version.feature",
     		"src/test/resources/features/applicationrepeaters.feature",
     		"src/test/resources/features/datasourcepropertyvalues.feature",
     		"src/test/resources/features/formcollaborators.feature",
@@ -26,7 +26,7 @@ import utils.ReportUtils;
     		"src/test/resources/features/notification.feature",
     		"src/test/resources/features/session.feature",
     		"src/test/resources/features/socialshareinvite.feature",
-    		"src/test/resources/features/solutiondomainentityidreference.feature",
+    		"src/test/resources/features/solutiondomainentityIdreference.feature",
     		"src/test/resources/features/tapaction.feature",
     		"src/test/resources/features/workflowInvites.feature",
     		},

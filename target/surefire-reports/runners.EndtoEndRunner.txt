@@ -1,8 +1,8 @@
 -------------------------------------------------------------------------------
 Test set: runners.EndtoEndRunner
 -------------------------------------------------------------------------------
-Tests run: 137, Failures: 34, Errors: 0, Skipped: 0, Time elapsed: 229.3 s <<< FAILURE! -- in runners.EndtoEndRunner
-Application API testing.To verify that GET with ID correct data #2 -- Time elapsed: 0.491 s <<< FAILURE!
+Tests run: 136, Failures: 34, Errors: 0, Skipped: 0, Time elapsed: 245.3 s <<< FAILURE! -- in runners.EndtoEndRunner
+Application API testing.To verify that GET with ID correct data #2 -- Time elapsed: 0.509 s <<< FAILURE!
 java.lang.AssertionError: Unexpected status code. Response:  expected:<200> but was:<404>
 	at org.junit.Assert.fail(Assert.java:89)
 	at org.junit.Assert.failNotEquals(Assert.java:835)
@@ -10,7 +10,7 @@ java.lang.AssertionError: Unexpected status code. Response:  expected:<200> but 
 	at form_persistence.StepDefinitions.the_response_status_code_should_be(StepDefinitions.java:509)
 	at ✽.The response status code should be 200(file:///C:/Users/cpatil/eclipse-workspace/Form-persistence/src/test/resources/features/application.feature:45)
 
-Application API testing.To verify that after DELETE request data should get removed from DataBase #2 -- Time elapsed: 0.467 s <<< FAILURE!
+Application API testing.To verify that after DELETE request data should get removed from DataBase #2 -- Time elapsed: 0.503 s <<< FAILURE!
 java.lang.AssertionError: Unexpected status code. Response:  expected:<204> but was:<404>
 	at org.junit.Assert.fail(Assert.java:89)
 	at org.junit.Assert.failNotEquals(Assert.java:835)
@@ -18,256 +18,256 @@ java.lang.AssertionError: Unexpected status code. Response:  expected:<204> but 
 	at form_persistence.StepDefinitions.the_response_status_code_should_be(StepDefinitions.java:509)
 	at ✽.The response status code should be 204(file:///C:/Users/cpatil/eclipse-workspace/Form-persistence/src/test/resources/features/application.feature:50)
 
-ApplicationPermission API testing.To verify that GET with ID fetched correct data #2 -- Time elapsed: 0.503 s <<< FAILURE!
-java.lang.AssertionError: Unexpected status code. Response: {"appName":"form-persistence","httpStatus":"NOT_FOUND","statusCode":404,"timestamp":"2026-01-05T10:30:46.766Z","errorDescription":"EntityRepresentationModel not found","cause":"EntityRepresentationModel not found","params":{},"path":"uri=/applicationPermissions/3f56cf1b-2473-48a0-badb-307bad28f2e0"} expected:<200> but was:<404>
+ApplicationPermission API testing.To verify that GET with ID fetched correct data #2 -- Time elapsed: 0.592 s <<< FAILURE!
+java.lang.AssertionError: Unexpected status code. Response: {"appName":"form-persistence","httpStatus":"NOT_FOUND","statusCode":404,"timestamp":"2026-03-02T10:24:30.055Z","errorDescription":"EntityRepresentationModel not found","cause":"EntityRepresentationModel not found","params":{},"path":"uri=/applicationPermissions/ad1323dd-0f03-456e-b927-fe27112eb44e"} expected:<200> but was:<404>
 	at org.junit.Assert.fail(Assert.java:89)
 	at org.junit.Assert.failNotEquals(Assert.java:835)
 	at org.junit.Assert.assertEquals(Assert.java:647)
 	at form_persistence.StepDefinitions.the_response_status_code_should_be(StepDefinitions.java:509)
 	at ✽.The response status code should be 200(file:///C:/Users/cpatil/eclipse-workspace/Form-persistence/src/test/resources/features/applicationpermission.feature:51)
 
-ApplicationPermission API testing.To verify that after DELETE requet data should get removed from DataBase #2 -- Time elapsed: 0.489 s <<< FAILURE!
-java.lang.AssertionError: Unexpected status code. Response: {"appName":"form-persistence","httpStatus":"NOT_FOUND","statusCode":404,"timestamp":"2026-01-05T10:30:47.268Z","errorDescription":"EntityRepresentationModel not found","cause":"EntityRepresentationModel not found","params":{},"path":"uri=/applicationPermissions/3f56cf1b-2473-48a0-badb-307bad28f2e0"} expected:<200> but was:<404>
+ApplicationPermission API testing.To verify that after DELETE requet data should get removed from DataBase #2 -- Time elapsed: 0.519 s <<< FAILURE!
+java.lang.AssertionError: Unexpected status code. Response: {"appName":"form-persistence","httpStatus":"NOT_FOUND","statusCode":404,"timestamp":"2026-03-02T10:24:30.581Z","errorDescription":"EntityRepresentationModel not found","cause":"EntityRepresentationModel not found","params":{},"path":"uri=/applicationPermissions/ad1323dd-0f03-456e-b927-fe27112eb44e"} expected:<200> but was:<404>
 	at org.junit.Assert.fail(Assert.java:89)
 	at org.junit.Assert.failNotEquals(Assert.java:835)
 	at org.junit.Assert.assertEquals(Assert.java:647)
 	at form_persistence.StepDefinitions.the_response_status_code_should_be(StepDefinitions.java:509)
 	at ✽.The response status code should be 200(file:///C:/Users/cpatil/eclipse-workspace/Form-persistence/src/test/resources/features/applicationpermission.feature:56)
 
-ApplicationRepeaters API testing.To verify that GET with ID fetched correct data #2 -- Time elapsed: 0.500 s <<< FAILURE!
-java.lang.AssertionError: Unexpected status code. Response: {"appName":"form-persistence","httpStatus":"NOT_FOUND","statusCode":404,"timestamp":"2026-01-05T10:30:59.401Z","errorDescription":"EntityRepresentationModel not found","cause":"EntityRepresentationModel not found","params":{},"path":"uri=/applicationRepeaters/ffef4551-8b9d-4b5f-9c8c-c0495abc0185"} expected:<200> but was:<404>
+ApplicationRepeaters API testing.To verify that GET with ID fetched correct data #2 -- Time elapsed: 0.518 s <<< FAILURE!
+java.lang.AssertionError: Unexpected status code. Response: {"appName":"form-persistence","httpStatus":"NOT_FOUND","statusCode":404,"timestamp":"2026-03-02T10:24:44.428Z","errorDescription":"EntityRepresentationModel not found","cause":"EntityRepresentationModel not found","params":{},"path":"uri=/applicationRepeaters/4b331318-0fe8-4d49-be9b-949558d7be9b"} expected:<200> but was:<404>
 	at org.junit.Assert.fail(Assert.java:89)
 	at org.junit.Assert.failNotEquals(Assert.java:835)
 	at org.junit.Assert.assertEquals(Assert.java:647)
 	at form_persistence.StepDefinitions.the_response_status_code_should_be(StepDefinitions.java:509)
 	at ✽.The response status code should be 200(file:///C:/Users/cpatil/eclipse-workspace/Form-persistence/src/test/resources/features/applicationrepeaters.feature:45)
 
-ApplicationRepeaters API testing.To verify that after DELETE request data should get removed from Database #2 -- Time elapsed: 0.496 s <<< FAILURE!
-java.lang.AssertionError: Unexpected status code. Response: {"appName":"form-persistence","httpStatus":"NOT_FOUND","statusCode":404,"timestamp":"2026-01-05T10:30:59.901Z","errorDescription":"EntityRepresentationModel not found","cause":"EntityRepresentationModel not found","params":{},"path":"uri=/applicationRepeaters/ffef4551-8b9d-4b5f-9c8c-c0495abc0185"} expected:<200> but was:<404>
+ApplicationRepeaters API testing.To verify that after DELETE request data should get removed from Database #2 -- Time elapsed: 0.521 s <<< FAILURE!
+java.lang.AssertionError: Unexpected status code. Response: {"appName":"form-persistence","httpStatus":"NOT_FOUND","statusCode":404,"timestamp":"2026-03-02T10:24:44.946Z","errorDescription":"EntityRepresentationModel not found","cause":"EntityRepresentationModel not found","params":{},"path":"uri=/applicationRepeaters/4b331318-0fe8-4d49-be9b-949558d7be9b"} expected:<200> but was:<404>
 	at org.junit.Assert.fail(Assert.java:89)
 	at org.junit.Assert.failNotEquals(Assert.java:835)
 	at org.junit.Assert.assertEquals(Assert.java:647)
 	at form_persistence.StepDefinitions.the_response_status_code_should_be(StepDefinitions.java:509)
 	at ✽.The response status code should be 200(file:///C:/Users/cpatil/eclipse-workspace/Form-persistence/src/test/resources/features/applicationrepeaters.feature:50)
 
-DataSourcePropertyValues API testing.To verify that GET with ID fetched correct data #2 -- Time elapsed: 0.482 s <<< FAILURE!
-java.lang.AssertionError: Unexpected status code. Response: {"appName":"form-persistence","httpStatus":"NOT_FOUND","statusCode":404,"timestamp":"2026-01-05T10:31:12.003Z","errorDescription":"EntityRepresentationModel not found","cause":"EntityRepresentationModel not found","params":{},"path":"uri=/dataSourcePropertyValues/4958b114-04a7-4a39-8273-617f8cd0c81e"} expected:<200> but was:<404>
+DataSourcePropertyValues API testing.To verify that GET with ID fetched correct data #2 -- Time elapsed: 0.525 s <<< FAILURE!
+java.lang.AssertionError: Unexpected status code. Response: {"appName":"form-persistence","httpStatus":"NOT_FOUND","statusCode":404,"timestamp":"2026-03-02T10:24:58.402Z","errorDescription":"EntityRepresentationModel not found","cause":"EntityRepresentationModel not found","params":{},"path":"uri=/dataSourcePropertyValues/2eff7f24-df6b-4218-af21-44accda23b36"} expected:<200> but was:<404>
 	at org.junit.Assert.fail(Assert.java:89)
 	at org.junit.Assert.failNotEquals(Assert.java:835)
 	at org.junit.Assert.assertEquals(Assert.java:647)
 	at form_persistence.StepDefinitions.the_response_status_code_should_be(StepDefinitions.java:509)
 	at ✽.The response status code should be 200(file:///C:/Users/cpatil/eclipse-workspace/Form-persistence/src/test/resources/features/datasourcepropertyvalues.feature:43)
 
-DataSourcePropertyValues API testing.To verify that after DELETE request data should get removed form dataBase #2 -- Time elapsed: 0.495 s <<< FAILURE!
-java.lang.AssertionError: Unexpected status code. Response: {"appName":"form-persistence","httpStatus":"NOT_FOUND","statusCode":404,"timestamp":"2026-01-05T10:31:12.491Z","errorDescription":"EntityRepresentationModel not found","cause":"EntityRepresentationModel not found","params":{},"path":"uri=/dataSourcePropertyValues/4958b114-04a7-4a39-8273-617f8cd0c81e"} expected:<200> but was:<404>
+DataSourcePropertyValues API testing.To verify that after DELETE request data should get removed form dataBase #2 -- Time elapsed: 0.523 s <<< FAILURE!
+java.lang.AssertionError: Unexpected status code. Response: {"appName":"form-persistence","httpStatus":"NOT_FOUND","statusCode":404,"timestamp":"2026-03-02T10:24:58.928Z","errorDescription":"EntityRepresentationModel not found","cause":"EntityRepresentationModel not found","params":{},"path":"uri=/dataSourcePropertyValues/2eff7f24-df6b-4218-af21-44accda23b36"} expected:<200> but was:<404>
 	at org.junit.Assert.fail(Assert.java:89)
 	at org.junit.Assert.failNotEquals(Assert.java:835)
 	at org.junit.Assert.assertEquals(Assert.java:647)
 	at form_persistence.StepDefinitions.the_response_status_code_should_be(StepDefinitions.java:509)
 	at ✽.The response status code should be 200(file:///C:/Users/cpatil/eclipse-workspace/Form-persistence/src/test/resources/features/datasourcepropertyvalues.feature:48)
 
-FormCollaborators API testing.To verify that GET with ID fetched Correct data #2 -- Time elapsed: 0.506 s <<< FAILURE!
-java.lang.AssertionError: Unexpected status code. Response: {"appName":"form-persistence","httpStatus":"NOT_FOUND","statusCode":404,"timestamp":"2026-01-05T10:31:24.358Z","errorDescription":"EntityRepresentationModel not found","cause":"EntityRepresentationModel not found","params":{},"path":"uri=/formCollaborators/801baf24-db4f-44de-8e3d-a377343ccc2c"} expected:<200> but was:<404>
+FormCollaborators API testing.To verify that GET with ID fetched Correct data #2 -- Time elapsed: 0.536 s <<< FAILURE!
+java.lang.AssertionError: Unexpected status code. Response: {"appName":"form-persistence","httpStatus":"NOT_FOUND","statusCode":404,"timestamp":"2026-03-02T10:25:12.254Z","errorDescription":"EntityRepresentationModel not found","cause":"EntityRepresentationModel not found","params":{},"path":"uri=/formCollaborators/9a9614d9-77ec-4b8d-8949-4291757d2ccd"} expected:<200> but was:<404>
 	at org.junit.Assert.fail(Assert.java:89)
 	at org.junit.Assert.failNotEquals(Assert.java:835)
 	at org.junit.Assert.assertEquals(Assert.java:647)
 	at form_persistence.StepDefinitions.the_response_status_code_should_be(StepDefinitions.java:509)
 	at ✽.The response status code should be 200(file:///C:/Users/cpatil/eclipse-workspace/Form-persistence/src/test/resources/features/formcollaborators.feature:45)
 
-FormCollaborators API testing.To verify that after DELETE requuest data should get removed from Database #2 -- Time elapsed: 0.480 s <<< FAILURE!
-java.lang.AssertionError: Unexpected status code. Response: {"appName":"form-persistence","httpStatus":"NOT_FOUND","statusCode":404,"timestamp":"2026-01-05T10:31:24.857Z","errorDescription":"EntityRepresentationModel not found","cause":"EntityRepresentationModel not found","params":{},"path":"uri=/formCollaborators/801baf24-db4f-44de-8e3d-a377343ccc2c"} expected:<200> but was:<404>
+FormCollaborators API testing.To verify that after DELETE requuest data should get removed from Database #2 -- Time elapsed: 0.530 s <<< FAILURE!
+java.lang.AssertionError: Unexpected status code. Response: {"appName":"form-persistence","httpStatus":"NOT_FOUND","statusCode":404,"timestamp":"2026-03-02T10:25:12.797Z","errorDescription":"EntityRepresentationModel not found","cause":"EntityRepresentationModel not found","params":{},"path":"uri=/formCollaborators/9a9614d9-77ec-4b8d-8949-4291757d2ccd"} expected:<200> but was:<404>
 	at org.junit.Assert.fail(Assert.java:89)
 	at org.junit.Assert.failNotEquals(Assert.java:835)
 	at org.junit.Assert.assertEquals(Assert.java:647)
 	at form_persistence.StepDefinitions.the_response_status_code_should_be(StepDefinitions.java:509)
 	at ✽.The response status code should be 200(file:///C:/Users/cpatil/eclipse-workspace/Form-persistence/src/test/resources/features/formcollaborators.feature:50)
 
-FormGuidance API testing.To verify that GET wit ID fetched correct data #2 -- Time elapsed: 0.485 s <<< FAILURE!
-java.lang.AssertionError: Unexpected status code. Response: {"appName":"form-persistence","httpStatus":"NOT_FOUND","statusCode":404,"timestamp":"2026-01-05T10:31:38.591Z","errorDescription":"EntityRepresentationModel not found","cause":"EntityRepresentationModel not found","params":{},"path":"uri=/formGuidances/f063f7d8-d7fd-446b-abe0-646857ef2e61"} expected:<200> but was:<404>
+FormGuidance API testing.To verify that GET wit ID fetched correct data #2 -- Time elapsed: 0.510 s <<< FAILURE!
+java.lang.AssertionError: Unexpected status code. Response: {"appName":"form-persistence","httpStatus":"NOT_FOUND","statusCode":404,"timestamp":"2026-03-02T10:25:28.024Z","errorDescription":"EntityRepresentationModel not found","cause":"EntityRepresentationModel not found","params":{},"path":"uri=/formGuidances/a8ab9f80-354f-47b5-b4d7-f705b17db80f"} expected:<200> but was:<404>
 	at org.junit.Assert.fail(Assert.java:89)
 	at org.junit.Assert.failNotEquals(Assert.java:835)
 	at org.junit.Assert.assertEquals(Assert.java:647)
 	at form_persistence.StepDefinitions.the_response_status_code_should_be(StepDefinitions.java:509)
 	at ✽.The response status code should be 200(file:///C:/Users/cpatil/eclipse-workspace/Form-persistence/src/test/resources/features/formguidance.feature:46)
 
-FormGuidance API testing.To verify that after DELETE request data should get removed from DataBase #2 -- Time elapsed: 0.482 s <<< FAILURE!
-java.lang.AssertionError: Unexpected status code. Response: {"appName":"form-persistence","httpStatus":"NOT_FOUND","statusCode":404,"timestamp":"2026-01-05T10:31:39.074Z","errorDescription":"EntityRepresentationModel not found","cause":"EntityRepresentationModel not found","params":{},"path":"uri=/formGuidances/f063f7d8-d7fd-446b-abe0-646857ef2e61"} expected:<200> but was:<404>
+FormGuidance API testing.To verify that after DELETE request data should get removed from DataBase #2 -- Time elapsed: 0.520 s <<< FAILURE!
+java.lang.AssertionError: Unexpected status code. Response: {"appName":"form-persistence","httpStatus":"NOT_FOUND","statusCode":404,"timestamp":"2026-03-02T10:25:28.541Z","errorDescription":"EntityRepresentationModel not found","cause":"EntityRepresentationModel not found","params":{},"path":"uri=/formGuidances/a8ab9f80-354f-47b5-b4d7-f705b17db80f"} expected:<200> but was:<404>
 	at org.junit.Assert.fail(Assert.java:89)
 	at org.junit.Assert.failNotEquals(Assert.java:835)
 	at org.junit.Assert.assertEquals(Assert.java:647)
 	at form_persistence.StepDefinitions.the_response_status_code_should_be(StepDefinitions.java:509)
 	at ✽.The response status code should be 200(file:///C:/Users/cpatil/eclipse-workspace/Form-persistence/src/test/resources/features/formguidance.feature:51)
 
-FormHistoricalValue API testing.To verify that GET with ID fetched correct data #2 -- Time elapsed: 0.481 s <<< FAILURE!
-java.lang.AssertionError: Unexpected status code. Response: {"appName":"form-persistence","httpStatus":"NOT_FOUND","statusCode":404,"timestamp":"2026-01-05T10:31:51.162Z","errorDescription":"EntityRepresentationModel not found","cause":"EntityRepresentationModel not found","params":{},"path":"uri=/formHistoricalValues/04f4e49b-57fc-44c5-a281-385dabd26392"} expected:<200> but was:<404>
+FormHistoricalValue API testing.To verify that GET with ID fetched correct data #2 -- Time elapsed: 0.508 s <<< FAILURE!
+java.lang.AssertionError: Unexpected status code. Response: {"appName":"form-persistence","httpStatus":"NOT_FOUND","statusCode":404,"timestamp":"2026-03-02T10:25:41.966Z","errorDescription":"EntityRepresentationModel not found","cause":"EntityRepresentationModel not found","params":{},"path":"uri=/formHistoricalValues/125188d2-b1dd-4880-89e2-fe55de674535"} expected:<200> but was:<404>
 	at org.junit.Assert.fail(Assert.java:89)
 	at org.junit.Assert.failNotEquals(Assert.java:835)
 	at org.junit.Assert.assertEquals(Assert.java:647)
 	at form_persistence.StepDefinitions.the_response_status_code_should_be(StepDefinitions.java:509)
 	at ✽.The response status code should be 200(file:///C:/Users/cpatil/eclipse-workspace/Form-persistence/src/test/resources/features/formhistoricalvalue.feature:45)
 
-FormHistoricalValue API testing.To verify that after DELETE data should get removed from DataBase #2 -- Time elapsed: 0.480 s <<< FAILURE!
-java.lang.AssertionError: Unexpected status code. Response: {"appName":"form-persistence","httpStatus":"NOT_FOUND","statusCode":404,"timestamp":"2026-01-05T10:31:51.643Z","errorDescription":"EntityRepresentationModel not found","cause":"EntityRepresentationModel not found","params":{},"path":"uri=/formHistoricalValues/04f4e49b-57fc-44c5-a281-385dabd26392"} expected:<200> but was:<404>
+FormHistoricalValue API testing.To verify that after DELETE data should get removed from DataBase #2 -- Time elapsed: 0.523 s <<< FAILURE!
+java.lang.AssertionError: Unexpected status code. Response: {"appName":"form-persistence","httpStatus":"NOT_FOUND","statusCode":404,"timestamp":"2026-03-02T10:25:42.477Z","errorDescription":"EntityRepresentationModel not found","cause":"EntityRepresentationModel not found","params":{},"path":"uri=/formHistoricalValues/125188d2-b1dd-4880-89e2-fe55de674535"} expected:<200> but was:<404>
 	at org.junit.Assert.fail(Assert.java:89)
 	at org.junit.Assert.failNotEquals(Assert.java:835)
 	at org.junit.Assert.assertEquals(Assert.java:647)
 	at form_persistence.StepDefinitions.the_response_status_code_should_be(StepDefinitions.java:509)
 	at ✽.The response status code should be 200(file:///C:/Users/cpatil/eclipse-workspace/Form-persistence/src/test/resources/features/formhistoricalvalue.feature:50)
 
-FormValue API testing #1.To verify that GET with ID fetched correct data #2 -- Time elapsed: 0.483 s <<< FAILURE!
-java.lang.AssertionError: Unexpected status code. Response: {"appName":"form-persistence","httpStatus":"NOT_FOUND","statusCode":404,"timestamp":"2026-01-05T10:32:03.722Z","errorDescription":"EntityRepresentationModel not found","cause":"EntityRepresentationModel not found","params":{},"path":"uri=/formulaValues/val_326569"} expected:<200> but was:<404>
+FormValue API testing #1.To verify that GET with ID fetched correct data #2 -- Time elapsed: 0.564 s <<< FAILURE!
+java.lang.AssertionError: Unexpected status code. Response: {"appName":"form-persistence","httpStatus":"NOT_FOUND","statusCode":404,"timestamp":"2026-03-02T10:25:56.045Z","errorDescription":"EntityRepresentationModel not found","cause":"EntityRepresentationModel not found","params":{},"path":"uri=/formulaValues/val_758020"} expected:<200> but was:<404>
 	at org.junit.Assert.fail(Assert.java:89)
 	at org.junit.Assert.failNotEquals(Assert.java:835)
 	at org.junit.Assert.assertEquals(Assert.java:647)
 	at form_persistence.StepDefinitions.the_response_status_code_should_be(StepDefinitions.java:509)
 	at ✽.The response status code should be 200(file:///C:/Users/cpatil/eclipse-workspace/Form-persistence/src/test/resources/features/formulavalue.feature:45)
 
-FormValue API testing #1.To verify that after DELETE request data should get removed from DataBase #2 -- Time elapsed: 0.485 s <<< FAILURE!
-java.lang.AssertionError: Unexpected status code. Response: {"appName":"form-persistence","httpStatus":"NOT_FOUND","statusCode":404,"timestamp":"2026-01-05T10:32:04.210Z","errorDescription":"EntityRepresentationModel not found","cause":"EntityRepresentationModel not found","params":{},"path":"uri=/formulaValues/val_326569"} expected:<200> but was:<404>
+FormValue API testing #1.To verify that after DELETE request data should get removed from DataBase #2 -- Time elapsed: 0.560 s <<< FAILURE!
+java.lang.AssertionError: Unexpected status code. Response: {"appName":"form-persistence","httpStatus":"NOT_FOUND","statusCode":404,"timestamp":"2026-03-02T10:25:56.641Z","errorDescription":"EntityRepresentationModel not found","cause":"EntityRepresentationModel not found","params":{},"path":"uri=/formulaValues/val_758020"} expected:<200> but was:<404>
 	at org.junit.Assert.fail(Assert.java:89)
 	at org.junit.Assert.failNotEquals(Assert.java:835)
 	at org.junit.Assert.assertEquals(Assert.java:647)
 	at form_persistence.StepDefinitions.the_response_status_code_should_be(StepDefinitions.java:509)
 	at ✽.The response status code should be 200(file:///C:/Users/cpatil/eclipse-workspace/Form-persistence/src/test/resources/features/formulavalue.feature:50)
 
-FormUserDetails API testing.To verify that GET with ID fetched correct data #2 -- Time elapsed: 0.472 s <<< FAILURE!
-java.lang.AssertionError: Unexpected status code. Response: {"appName":"form-persistence","httpStatus":"NOT_FOUND","statusCode":404,"timestamp":"2026-01-05T10:32:16.254Z","errorDescription":"EntityRepresentationModel not found","cause":"EntityRepresentationModel not found","params":{},"path":"uri=/formUserDetails/usr_26738"} expected:<200> but was:<404>
+FormUserDetails API testing.To verify that GET with ID fetched correct data #2 -- Time elapsed: 0.511 s <<< FAILURE!
+java.lang.AssertionError: Unexpected status code. Response: {"appName":"form-persistence","httpStatus":"NOT_FOUND","statusCode":404,"timestamp":"2026-03-02T10:26:10.208Z","errorDescription":"EntityRepresentationModel not found","cause":"EntityRepresentationModel not found","params":{},"path":"uri=/formUserDetails/usr_14411"} expected:<200> but was:<404>
 	at org.junit.Assert.fail(Assert.java:89)
 	at org.junit.Assert.failNotEquals(Assert.java:835)
 	at org.junit.Assert.assertEquals(Assert.java:647)
 	at form_persistence.StepDefinitions.the_response_status_code_should_be(StepDefinitions.java:509)
 	at ✽.The response status code should be 200(file:///C:/Users/cpatil/eclipse-workspace/Form-persistence/src/test/resources/features/formuserdetails.feature:45)
 
-FormUserDetails API testing.To verify that after DELETE request data should get removed form DataBase #2 -- Time elapsed: 0.503 s <<< FAILURE!
-java.lang.AssertionError: Unexpected status code. Response: {"appName":"form-persistence","httpStatus":"NOT_FOUND","statusCode":404,"timestamp":"2026-01-05T10:32:16.729Z","errorDescription":"EntityRepresentationModel not found","cause":"EntityRepresentationModel not found","params":{},"path":"uri=/formUserDetails/usr_26738"} expected:<200> but was:<404>
+FormUserDetails API testing.To verify that after DELETE request data should get removed form DataBase #2 -- Time elapsed: 0.521 s <<< FAILURE!
+java.lang.AssertionError: Unexpected status code. Response: {"appName":"form-persistence","httpStatus":"NOT_FOUND","statusCode":404,"timestamp":"2026-03-02T10:26:10.721Z","errorDescription":"EntityRepresentationModel not found","cause":"EntityRepresentationModel not found","params":{},"path":"uri=/formUserDetails/usr_14411"} expected:<200> but was:<404>
 	at org.junit.Assert.fail(Assert.java:89)
 	at org.junit.Assert.failNotEquals(Assert.java:835)
 	at org.junit.Assert.assertEquals(Assert.java:647)
 	at form_persistence.StepDefinitions.the_response_status_code_should_be(StepDefinitions.java:509)
 	at ✽.The response status code should be 200(file:///C:/Users/cpatil/eclipse-workspace/Form-persistence/src/test/resources/features/formuserdetails.feature:50)
 
-FormValue API testing #2.To verify that GET with ID fetched correct data #2 -- Time elapsed: 0.478 s <<< FAILURE!
-java.lang.AssertionError: Unexpected status code. Response: {"appName":"form-persistence","httpStatus":"NOT_FOUND","statusCode":404,"timestamp":"2026-01-05T10:32:28.796Z","errorDescription":"EntityRepresentationModel not found","cause":"EntityRepresentationModel not found","params":{},"path":"uri=/formValues/val_401004"} expected:<200> but was:<404>
+FormValue API testing #2.To verify that GET with ID fetched correct data #2 -- Time elapsed: 0.523 s <<< FAILURE!
+java.lang.AssertionError: Unexpected status code. Response: {"appName":"form-persistence","httpStatus":"NOT_FOUND","statusCode":404,"timestamp":"2026-03-02T10:26:24.113Z","errorDescription":"EntityRepresentationModel not found","cause":"EntityRepresentationModel not found","params":{},"path":"uri=/formValues/val_167426"} expected:<200> but was:<404>
 	at org.junit.Assert.fail(Assert.java:89)
 	at org.junit.Assert.failNotEquals(Assert.java:835)
 	at org.junit.Assert.assertEquals(Assert.java:647)
 	at form_persistence.StepDefinitions.the_response_status_code_should_be(StepDefinitions.java:509)
 	at ✽.The response status code should be 200(file:///C:/Users/cpatil/eclipse-workspace/Form-persistence/src/test/resources/features/formvalue.feature:45)
 
-FormValue API testing #2.To verify that after DELETE request data should get removed from DataBase #2 -- Time elapsed: 0.493 s <<< FAILURE!
-java.lang.AssertionError: Unexpected status code. Response: {"appName":"form-persistence","httpStatus":"NOT_FOUND","statusCode":404,"timestamp":"2026-01-05T10:32:29.274Z","errorDescription":"EntityRepresentationModel not found","cause":"EntityRepresentationModel not found","params":{},"path":"uri=/formValues/val_401004"} expected:<200> but was:<404>
+FormValue API testing #2.To verify that after DELETE request data should get removed from DataBase #2 -- Time elapsed: 0.503 s <<< FAILURE!
+java.lang.AssertionError: Unexpected status code. Response: {"appName":"form-persistence","httpStatus":"NOT_FOUND","statusCode":404,"timestamp":"2026-03-02T10:26:24.625Z","errorDescription":"EntityRepresentationModel not found","cause":"EntityRepresentationModel not found","params":{},"path":"uri=/formValues/val_167426"} expected:<200> but was:<404>
 	at org.junit.Assert.fail(Assert.java:89)
 	at org.junit.Assert.failNotEquals(Assert.java:835)
 	at org.junit.Assert.assertEquals(Assert.java:647)
 	at form_persistence.StepDefinitions.the_response_status_code_should_be(StepDefinitions.java:509)
 	at ✽.The response status code should be 200(file:///C:/Users/cpatil/eclipse-workspace/Form-persistence/src/test/resources/features/formvalue.feature:50)
 
-NodePropertyValue API testing.To verify that GET with ID fetched Correct data #2 -- Time elapsed: 0.472 s <<< FAILURE!
-java.lang.AssertionError: Unexpected status code. Response: {"appName":"form-persistence","httpStatus":"NOT_FOUND","statusCode":404,"timestamp":"2026-01-05T10:32:41.119Z","errorDescription":"EntityRepresentationModel not found","cause":"EntityRepresentationModel not found","params":{},"path":"uri=/nodePropertyValues/317238aa-7cff-40f8-b23d-c105683bd5e0"} expected:<200> but was:<404>
+NodePropertyValue API testing.To verify that GET with ID fetched Correct data #2 -- Time elapsed: 0.509 s <<< FAILURE!
+java.lang.AssertionError: Unexpected status code. Response: {"appName":"form-persistence","httpStatus":"NOT_FOUND","statusCode":404,"timestamp":"2026-03-02T10:26:37.984Z","errorDescription":"EntityRepresentationModel not found","cause":"EntityRepresentationModel not found","params":{},"path":"uri=/nodePropertyValues/c05e25d5-e1a4-47f5-b21e-8ce82d6f26d6"} expected:<200> but was:<404>
 	at org.junit.Assert.fail(Assert.java:89)
 	at org.junit.Assert.failNotEquals(Assert.java:835)
 	at org.junit.Assert.assertEquals(Assert.java:647)
 	at form_persistence.StepDefinitions.the_response_status_code_should_be(StepDefinitions.java:509)
 	at ✽.The response status code should be 200(file:///C:/Users/cpatil/eclipse-workspace/Form-persistence/src/test/resources/features/nodepropertyvalue.feature:45)
 
-NodePropertyValue API testing.To verify that after DELETE request data should get removed from DataBase #2 -- Time elapsed: 0.476 s <<< FAILURE!
-java.lang.AssertionError: Unexpected status code. Response: {"appName":"form-persistence","httpStatus":"NOT_FOUND","statusCode":404,"timestamp":"2026-01-05T10:32:41.592Z","errorDescription":"EntityRepresentationModel not found","cause":"EntityRepresentationModel not found","params":{},"path":"uri=/nodePropertyValues/317238aa-7cff-40f8-b23d-c105683bd5e0"} expected:<200> but was:<404>
+NodePropertyValue API testing.To verify that after DELETE request data should get removed from DataBase #2 -- Time elapsed: 0.511 s <<< FAILURE!
+java.lang.AssertionError: Unexpected status code. Response: {"appName":"form-persistence","httpStatus":"NOT_FOUND","statusCode":404,"timestamp":"2026-03-02T10:26:38.497Z","errorDescription":"EntityRepresentationModel not found","cause":"EntityRepresentationModel not found","params":{},"path":"uri=/nodePropertyValues/c05e25d5-e1a4-47f5-b21e-8ce82d6f26d6"} expected:<200> but was:<404>
 	at org.junit.Assert.fail(Assert.java:89)
 	at org.junit.Assert.failNotEquals(Assert.java:835)
 	at org.junit.Assert.assertEquals(Assert.java:647)
 	at form_persistence.StepDefinitions.the_response_status_code_should_be(StepDefinitions.java:509)
 	at ✽.The response status code should be 200(file:///C:/Users/cpatil/eclipse-workspace/Form-persistence/src/test/resources/features/nodepropertyvalue.feature:50)
 
-Notification API testing.To verify that GET with ID fetched correct data #2 -- Time elapsed: 0.473 s <<< FAILURE!
-java.lang.AssertionError: Unexpected status code. Response: {"appName":"form-persistence","httpStatus":"NOT_FOUND","statusCode":404,"timestamp":"2026-01-05T10:32:53.431Z","errorDescription":"EntityRepresentationModel not found","cause":"EntityRepresentationModel not found","params":{},"path":"uri=/notifications/ad603a6a-06c7-4fdd-913d-5caedf88fd65"} expected:<200> but was:<404>
+Notification API testing.To verify that GET with ID fetched correct data #2 -- Time elapsed: 0.514 s <<< FAILURE!
+java.lang.AssertionError: Unexpected status code. Response: {"appName":"form-persistence","httpStatus":"NOT_FOUND","statusCode":404,"timestamp":"2026-03-02T10:26:51.519Z","errorDescription":"EntityRepresentationModel not found","cause":"EntityRepresentationModel not found","params":{},"path":"uri=/notifications/4da6f850-973c-4c21-a23b-98c5340b3099"} expected:<200> but was:<404>
 	at org.junit.Assert.fail(Assert.java:89)
 	at org.junit.Assert.failNotEquals(Assert.java:835)
 	at org.junit.Assert.assertEquals(Assert.java:647)
 	at form_persistence.StepDefinitions.the_response_status_code_should_be(StepDefinitions.java:509)
 	at ✽.The response status code should be 200(file:///C:/Users/cpatil/eclipse-workspace/Form-persistence/src/test/resources/features/notification.feature:45)
 
-Notification API testing.To verify that after DELETE request data should get removed from DataBase #2 -- Time elapsed: 0.478 s <<< FAILURE!
-java.lang.AssertionError: Unexpected status code. Response: {"appName":"form-persistence","httpStatus":"NOT_FOUND","statusCode":404,"timestamp":"2026-01-05T10:32:53.912Z","errorDescription":"EntityRepresentationModel not found","cause":"EntityRepresentationModel not found","params":{},"path":"uri=/notifications/ad603a6a-06c7-4fdd-913d-5caedf88fd65"} expected:<200> but was:<404>
+Notification API testing.To verify that after DELETE request data should get removed from DataBase #2 -- Time elapsed: 0.514 s <<< FAILURE!
+java.lang.AssertionError: Unexpected status code. Response: {"appName":"form-persistence","httpStatus":"NOT_FOUND","statusCode":404,"timestamp":"2026-03-02T10:26:52.031Z","errorDescription":"EntityRepresentationModel not found","cause":"EntityRepresentationModel not found","params":{},"path":"uri=/notifications/4da6f850-973c-4c21-a23b-98c5340b3099"} expected:<200> but was:<404>
 	at org.junit.Assert.fail(Assert.java:89)
 	at org.junit.Assert.failNotEquals(Assert.java:835)
 	at org.junit.Assert.assertEquals(Assert.java:647)
 	at form_persistence.StepDefinitions.the_response_status_code_should_be(StepDefinitions.java:509)
 	at ✽.The response status code should be 200(file:///C:/Users/cpatil/eclipse-workspace/Form-persistence/src/test/resources/features/notification.feature:50)
 
-Session API testing.To verify that GET with ID fetched correct data #2 -- Time elapsed: 0.472 s <<< FAILURE!
-java.lang.AssertionError: Unexpected status code. Response: {"appName":"form-persistence","httpStatus":"NOT_FOUND","statusCode":404,"timestamp":"2026-01-05T10:33:05.762Z","errorDescription":"EntityRepresentationModel not found","cause":"EntityRepresentationModel not found","params":{},"path":"uri=/sessions/ead80e47-4f0a-4ead-90ec-e9f5d9240519"} expected:<200> but was:<404>
+Session API testing.To verify that GET with ID fetched correct data #2 -- Time elapsed: 0.514 s <<< FAILURE!
+java.lang.AssertionError: Unexpected status code. Response: {"appName":"form-persistence","httpStatus":"NOT_FOUND","statusCode":404,"timestamp":"2026-03-02T10:27:05.332Z","errorDescription":"EntityRepresentationModel not found","cause":"EntityRepresentationModel not found","params":{},"path":"uri=/sessions/fa65ebd2-8a4a-47ba-ac2e-a02c792892f7"} expected:<200> but was:<404>
 	at org.junit.Assert.fail(Assert.java:89)
 	at org.junit.Assert.failNotEquals(Assert.java:835)
 	at org.junit.Assert.assertEquals(Assert.java:647)
 	at form_persistence.StepDefinitions.the_response_status_code_should_be(StepDefinitions.java:509)
 	at ✽.The response status code should be 200(file:///C:/Users/cpatil/eclipse-workspace/Form-persistence/src/test/resources/features/session.feature:45)
 
-Session API testing.To verify that after DELETE request data should get removed from DataBase #2 -- Time elapsed: 0.473 s <<< FAILURE!
-java.lang.AssertionError: Unexpected status code. Response: {"appName":"form-persistence","httpStatus":"NOT_FOUND","statusCode":404,"timestamp":"2026-01-05T10:33:06.238Z","errorDescription":"EntityRepresentationModel not found","cause":"EntityRepresentationModel not found","params":{},"path":"uri=/sessions/ead80e47-4f0a-4ead-90ec-e9f5d9240519"} expected:<200> but was:<404>
+Session API testing.To verify that after DELETE request data should get removed from DataBase #2 -- Time elapsed: 0.508 s <<< FAILURE!
+java.lang.AssertionError: Unexpected status code. Response: {"appName":"form-persistence","httpStatus":"NOT_FOUND","statusCode":404,"timestamp":"2026-03-02T10:27:05.847Z","errorDescription":"EntityRepresentationModel not found","cause":"EntityRepresentationModel not found","params":{},"path":"uri=/sessions/fa65ebd2-8a4a-47ba-ac2e-a02c792892f7"} expected:<200> but was:<404>
 	at org.junit.Assert.fail(Assert.java:89)
 	at org.junit.Assert.failNotEquals(Assert.java:835)
 	at org.junit.Assert.assertEquals(Assert.java:647)
 	at form_persistence.StepDefinitions.the_response_status_code_should_be(StepDefinitions.java:509)
 	at ✽.The response status code should be 200(file:///C:/Users/cpatil/eclipse-workspace/Form-persistence/src/test/resources/features/session.feature:50)
 
-SocialShareInvite API testing.To verify that GET with ID fetched correct data #2 -- Time elapsed: 0.475 s <<< FAILURE!
-java.lang.AssertionError: Unexpected status code. Response: {"appName":"form-persistence","httpStatus":"NOT_FOUND","statusCode":404,"timestamp":"2026-01-05T10:33:19.180Z","errorDescription":"EntityRepresentationModel not found","cause":"EntityRepresentationModel not found","params":{},"path":"uri=/socialShareInvites/5e13cb4f-9817-413f-adc4-92ca1e5e6319"} expected:<200> but was:<404>
+SocialShareInvite API testing.To verify that GET with ID fetched correct data #2 -- Time elapsed: 0.510 s <<< FAILURE!
+java.lang.AssertionError: Unexpected status code. Response: {"appName":"form-persistence","httpStatus":"NOT_FOUND","statusCode":404,"timestamp":"2026-03-02T10:27:19.348Z","errorDescription":"EntityRepresentationModel not found","cause":"EntityRepresentationModel not found","params":{},"path":"uri=/socialShareInvites/ebed09bb-6e11-4441-900a-593d35bfb793"} expected:<200> but was:<404>
 	at org.junit.Assert.fail(Assert.java:89)
 	at org.junit.Assert.failNotEquals(Assert.java:835)
 	at org.junit.Assert.assertEquals(Assert.java:647)
 	at form_persistence.StepDefinitions.the_response_status_code_should_be(StepDefinitions.java:509)
 	at ✽.The response status code should be 200(file:///C:/Users/cpatil/eclipse-workspace/Form-persistence/src/test/resources/features/socialshareinvite.feature:45)
 
-SocialShareInvite API testing.To verify that after DELETE data should get removed from DataBase #2 -- Time elapsed: 0.477 s <<< FAILURE!
-java.lang.AssertionError: Unexpected status code. Response: {"appName":"form-persistence","httpStatus":"NOT_FOUND","statusCode":404,"timestamp":"2026-01-05T10:33:19.653Z","errorDescription":"EntityRepresentationModel not found","cause":"EntityRepresentationModel not found","params":{},"path":"uri=/socialShareInvites/5e13cb4f-9817-413f-adc4-92ca1e5e6319"} expected:<200> but was:<404>
+SocialShareInvite API testing.To verify that after DELETE data should get removed from DataBase #2 -- Time elapsed: 0.507 s <<< FAILURE!
+java.lang.AssertionError: Unexpected status code. Response: {"appName":"form-persistence","httpStatus":"NOT_FOUND","statusCode":404,"timestamp":"2026-03-02T10:27:19.855Z","errorDescription":"EntityRepresentationModel not found","cause":"EntityRepresentationModel not found","params":{},"path":"uri=/socialShareInvites/ebed09bb-6e11-4441-900a-593d35bfb793"} expected:<200> but was:<404>
 	at org.junit.Assert.fail(Assert.java:89)
 	at org.junit.Assert.failNotEquals(Assert.java:835)
 	at org.junit.Assert.assertEquals(Assert.java:647)
 	at form_persistence.StepDefinitions.the_response_status_code_should_be(StepDefinitions.java:509)
 	at ✽.The response status code should be 200(file:///C:/Users/cpatil/eclipse-workspace/Form-persistence/src/test/resources/features/socialshareinvite.feature:50)
 
-SolutionDomainEntityIdReference API tetsing.To verify that GET with ID fetched Correct data #2 -- Time elapsed: 0.473 s <<< FAILURE!
-java.lang.AssertionError: Unexpected status code. Response: {"appName":"form-persistence","httpStatus":"NOT_FOUND","statusCode":404,"timestamp":"2026-01-05T10:33:31.447Z","errorDescription":"EntityRepresentationModel not found","cause":"EntityRepresentationModel not found","params":{},"path":"uri=/solutionDomainEntityIdReferences/f3ea87a8-0df2-420f-811a-bef8cbfef8a6"} expected:<200> but was:<404>
+SolutionDomainEntityIdReference API tetsing.To verify that GET with ID fetched Correct data #2 -- Time elapsed: 0.513 s <<< FAILURE!
+java.lang.AssertionError: Unexpected status code. Response: {"appName":"form-persistence","httpStatus":"NOT_FOUND","statusCode":404,"timestamp":"2026-03-02T10:27:33.278Z","errorDescription":"EntityRepresentationModel not found","cause":"EntityRepresentationModel not found","params":{},"path":"uri=/solutionDomainEntityIdReferences/e75c18d0-12a3-4b68-84d8-1449b089db42"} expected:<200> but was:<404>
 	at org.junit.Assert.fail(Assert.java:89)
 	at org.junit.Assert.failNotEquals(Assert.java:835)
 	at org.junit.Assert.assertEquals(Assert.java:647)
 	at form_persistence.StepDefinitions.the_response_status_code_should_be(StepDefinitions.java:509)
-	at ✽.The response status code should be 200(file:///C:/Users/cpatil/eclipse-workspace/Form-persistence/src/test/resources/features/solutiondomainentityidreference.feature:45)
+	at ✽.The response status code should be 200(file:///C:/Users/cpatil/eclipse-workspace/Form-persistence/src/test/resources/features/solutiondomainentityIdreference.feature:45)
 
-SolutionDomainEntityIdReference API tetsing.To verify that after DELETE request data should get removed from DataBase #2 -- Time elapsed: 0.477 s <<< FAILURE!
-java.lang.AssertionError: Unexpected status code. Response: {"appName":"form-persistence","httpStatus":"NOT_FOUND","statusCode":404,"timestamp":"2026-01-05T10:33:31.921Z","errorDescription":"EntityRepresentationModel not found","cause":"EntityRepresentationModel not found","params":{},"path":"uri=/solutionDomainEntityIdReferences/f3ea87a8-0df2-420f-811a-bef8cbfef8a6"} expected:<200> but was:<404>
+SolutionDomainEntityIdReference API tetsing.To verify that after DELETE request data should get removed from DataBase #2 -- Time elapsed: 0.576 s <<< FAILURE!
+java.lang.AssertionError: Unexpected status code. Response: {"appName":"form-persistence","httpStatus":"NOT_FOUND","statusCode":404,"timestamp":"2026-03-02T10:27:33.853Z","errorDescription":"EntityRepresentationModel not found","cause":"EntityRepresentationModel not found","params":{},"path":"uri=/solutionDomainEntityIdReferences/e75c18d0-12a3-4b68-84d8-1449b089db42"} expected:<200> but was:<404>
 	at org.junit.Assert.fail(Assert.java:89)
 	at org.junit.Assert.failNotEquals(Assert.java:835)
 	at org.junit.Assert.assertEquals(Assert.java:647)
 	at form_persistence.StepDefinitions.the_response_status_code_should_be(StepDefinitions.java:509)
-	at ✽.The response status code should be 200(file:///C:/Users/cpatil/eclipse-workspace/Form-persistence/src/test/resources/features/solutiondomainentityidreference.feature:50)
+	at ✽.The response status code should be 200(file:///C:/Users/cpatil/eclipse-workspace/Form-persistence/src/test/resources/features/solutiondomainentityIdreference.feature:50)
 
-TapAction API testing.To verify that GET with ID fetched Correct Data #2 -- Time elapsed: 0.476 s <<< FAILURE!
-java.lang.AssertionError: Unexpected status code. Response: {"appName":"form-persistence","httpStatus":"NOT_FOUND","statusCode":404,"timestamp":"2026-01-05T10:33:43.947Z","errorDescription":"EntityRepresentationModel not found","cause":"EntityRepresentationModel not found","params":{},"path":"uri=/tapActions/71fc262f-ec25-41cc-aafd-92c12610fb5a"} expected:<200> but was:<404>
+TapAction API testing.To verify that GET with ID fetched Correct Data #2 -- Time elapsed: 0.512 s <<< FAILURE!
+java.lang.AssertionError: Unexpected status code. Response: {"appName":"form-persistence","httpStatus":"NOT_FOUND","statusCode":404,"timestamp":"2026-03-02T10:27:47.184Z","errorDescription":"EntityRepresentationModel not found","cause":"EntityRepresentationModel not found","params":{},"path":"uri=/tapActions/7899f08a-3c82-4c7c-a6b5-b839f0eea4b3"} expected:<200> but was:<404>
 	at org.junit.Assert.fail(Assert.java:89)
 	at org.junit.Assert.failNotEquals(Assert.java:835)
 	at org.junit.Assert.assertEquals(Assert.java:647)
 	at form_persistence.StepDefinitions.the_response_status_code_should_be(StepDefinitions.java:509)
 	at ✽.The response status code should be 200(file:///C:/Users/cpatil/eclipse-workspace/Form-persistence/src/test/resources/features/tapaction.feature:45)
 
-TapAction API testing.To verify that after DELETE request data should get removed from DataBase #2 -- Time elapsed: 0.491 s <<< FAILURE!
-java.lang.AssertionError: Unexpected status code. Response: {"appName":"form-persistence","httpStatus":"NOT_FOUND","statusCode":404,"timestamp":"2026-01-05T10:33:44.437Z","errorDescription":"EntityRepresentationModel not found","cause":"EntityRepresentationModel not found","params":{},"path":"uri=/tapActions/71fc262f-ec25-41cc-aafd-92c12610fb5a"} expected:<200> but was:<404>
+TapAction API testing.To verify that after DELETE request data should get removed from DataBase #2 -- Time elapsed: 0.531 s <<< FAILURE!
+java.lang.AssertionError: Unexpected status code. Response: {"appName":"form-persistence","httpStatus":"NOT_FOUND","statusCode":404,"timestamp":"2026-03-02T10:27:47.711Z","errorDescription":"EntityRepresentationModel not found","cause":"EntityRepresentationModel not found","params":{},"path":"uri=/tapActions/7899f08a-3c82-4c7c-a6b5-b839f0eea4b3"} expected:<200> but was:<404>
 	at org.junit.Assert.fail(Assert.java:89)
 	at org.junit.Assert.failNotEquals(Assert.java:835)
 	at org.junit.Assert.assertEquals(Assert.java:647)
 	at form_persistence.StepDefinitions.the_response_status_code_should_be(StepDefinitions.java:509)
 	at ✽.The response status code should be 200(file:///C:/Users/cpatil/eclipse-workspace/Form-persistence/src/test/resources/features/tapaction.feature:50)
 
-WorkflowInvites API testing.To verify that Get with ID fetched correct data #2 -- Time elapsed: 0.485 s <<< FAILURE!
-java.lang.AssertionError: Unexpected status code. Response: {"appName":"form-persistence","httpStatus":"NOT_FOUND","statusCode":404,"timestamp":"2026-01-05T10:34:03.680Z","errorDescription":"EntityRepresentationModel not found","cause":"EntityRepresentationModel not found","params":{},"path":"uri=/workflowInvites/9c57093c-d97e-4db8-855d-b0babebddafe"} expected:<200> but was:<404>
+WorkflowInvites API testing.To verify that Get with ID fetched correct data #2 -- Time elapsed: 0.531 s <<< FAILURE!
+java.lang.AssertionError: Unexpected status code. Response: {"appName":"form-persistence","httpStatus":"NOT_FOUND","statusCode":404,"timestamp":"2026-03-02T10:28:00.892Z","errorDescription":"EntityRepresentationModel not found","cause":"EntityRepresentationModel not found","params":{},"path":"uri=/workflowInvites/48ffc02b-4951-4bcd-8e5b-7af55aef6455"} expected:<200> but was:<404>
 	at org.junit.Assert.fail(Assert.java:89)
 	at org.junit.Assert.failNotEquals(Assert.java:835)
 	at org.junit.Assert.assertEquals(Assert.java:647)
 	at form_persistence.StepDefinitions.the_response_status_code_should_be(StepDefinitions.java:509)
 	at ✽.The response status code should be 200(file:///C:/Users/cpatil/eclipse-workspace/Form-persistence/src/test/resources/features/workflowInvites.feature:45)
 
-WorkflowInvites API testing.To verify that after DELETE request data should get removed from DataBase #2 -- Time elapsed: 0.481 s <<< FAILURE!
-java.lang.AssertionError: Unexpected status code. Response: {"appName":"form-persistence","httpStatus":"NOT_FOUND","statusCode":404,"timestamp":"2026-01-05T10:34:04.163Z","errorDescription":"EntityRepresentationModel not found","cause":"EntityRepresentationModel not found","params":{},"path":"uri=/workflowInvites/9c57093c-d97e-4db8-855d-b0babebddafe"} expected:<200> but was:<404>
+WorkflowInvites API testing.To verify that after DELETE request data should get removed from DataBase #2 -- Time elapsed: 0.520 s <<< FAILURE!
+java.lang.AssertionError: Unexpected status code. Response: {"appName":"form-persistence","httpStatus":"NOT_FOUND","statusCode":404,"timestamp":"2026-03-02T10:28:01.421Z","errorDescription":"EntityRepresentationModel not found","cause":"EntityRepresentationModel not found","params":{},"path":"uri=/workflowInvites/48ffc02b-4951-4bcd-8e5b-7af55aef6455"} expected:<200> but was:<404>
 	at org.junit.Assert.fail(Assert.java:89)
 	at org.junit.Assert.failNotEquals(Assert.java:835)
 	at org.junit.Assert.assertEquals(Assert.java:647)
