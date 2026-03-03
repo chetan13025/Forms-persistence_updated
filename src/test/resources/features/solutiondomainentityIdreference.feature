@@ -39,12 +39,12 @@ Feature: SolutionDomainEntityIdReference API tetsing
     When I send a "DELETE" request to endpoint "/solutionDomainEntityIdReferences"
     Then The response status code should be 200
 
-  @Negative_for_SolutionDomainEntityIdReference
-  Scenario: To verify that GET with ID fetched Correct data
+  @Negative_Scenarioes_for_SolutionDomainEntityIdReference_entity
+  Scenario: To verify that GET with ID fetched Correct data (Which is  already deleted)
     When I send a "GETWITHID" request to endpoint "/solutionDomainEntityIdReferences"
     Then The response status code should be 200
 
-  @Negative_for_SolutionDomainEntityIdReference
-  Scenario: To verify that after DELETE request data should get removed from DataBase
+  @Negative_Scenarioes_for_SolutionDomainEntityIdReference_entity
+  Scenario: To verify that after DELETE request data should get removed from DataBase (Which is  already deleted)
     When I send a "DELETE" request to endpoint "/solutionDomainEntityIdReferences"
     Then The response status code should be 200

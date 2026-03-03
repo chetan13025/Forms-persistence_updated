@@ -39,12 +39,12 @@ Feature: Session API testing
     When I send a "DELETE" request to endpoint "/sessions"
     Then The response status code should be 200
 
-  @Negative_for_Session
-  Scenario: To verify that GET with ID fetched correct data
+  @Negative_Scenarios_for_Session_entity
+  Scenario: To verify that GET with ID fetched correct data (Which is  already deleted)
     When I send a "GETWITHID" request to endpoint "/sessions"
     Then The response status code should be 200
 
-  @Negative_for_Session
-  Scenario: To verify that after DELETE request data should get removed from DataBase
+  @Negative_Scenarios_for_Session_entity
+  Scenario: To verify that after DELETE request data should get removed from DataBase (Which is  already deleted)
     When I send a "DELETE" request to endpoint "/sessions"
     Then The response status code should be 200

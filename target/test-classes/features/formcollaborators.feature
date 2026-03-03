@@ -1,7 +1,7 @@
 Feature: FormCollaborators API testing
 
   @FormCollaborators
-  Scenario: To verify that creatin new FormCollaborators
+  Scenario: To verify that POST new FormCollaborators should create
     Given I generate request body using "generateFormCollaborators"
     When I send a "POST" request to endpoint "/formCollaborators"
     Then I capture DB snapshot for collection "formCollaborator"
@@ -39,12 +39,12 @@ Feature: FormCollaborators API testing
     When I send a "DELETE" request to endpoint "/formCollaborators"
     Then The response status code should be 200
 
-  @Negative_for_FormCollaborators
-  Scenario: To verify that GET with ID fetched Correct data
+  @Negative_Scenarioes_for_FormCollaborators_entity
+  Scenario: To verify that GET with ID fetched Correct data (Which is  already deleted)
     When I send a "GETWITHID" request to endpoint "/formCollaborators"
     Then The response status code should be 200
 
-  @Negative_for_FormCollaborators
-  Scenario: To verify that after DELETE requuest data should get removed from Database
+  @Negative_Scenarioes_for_FormCollaborators_entity
+  Scenario: To verify that after DELETE requuest data should get removed from Database (Which is  already deleted)
     When I send a "DELETE" request to endpoint "/formCollaborators"
     Then The response status code should be 200

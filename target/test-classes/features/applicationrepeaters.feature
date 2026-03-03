@@ -9,7 +9,7 @@ Feature: ApplicationRepeaters API testing
     Then Validate API DB for db "form-persistence_piqa" collection "applicationRepeater" excludingEverywhere "_class,_links.applicationRepeater.href,_links.self.href,applicationrepeaterid" excludeFromRequest "id,_id,deleted,createDate"
 
   @ApplicationRepeaters
-  Scenario: To verify that GET requestfetched all data
+  Scenario: To verify that GET request fetched all data
     When I send a "GETALL" request to endpoint "/applicationRepeaters"
     Then The response status code should be 200
 
@@ -39,12 +39,12 @@ Feature: ApplicationRepeaters API testing
     When I send a "DELETE" request to endpoint "/applicationRepeaters"
     Then The response status code should be 200
 
-  @Negative_for_ApplicationRepeaters
-  Scenario: To verify that GET with ID fetched correct data
+  @Negative_Scenarioes_for_ApplicationRepeaters_entity
+  Scenario: To verify that GET with ID fetched correct data (Which is  already deleted)
     When I send a "GETWITHID" request to endpoint "/applicationRepeaters"
     Then The response status code should be 200
 
-  @Negative_for_ApplicationRepeaters
-  Scenario: To verify that after DELETE request data should get removed from Database
+  @Negative_Scenarioes_for_ApplicationRepeaters_entity
+  Scenario: To verify that after DELETE request data should get removed from Database (Which is  already deleted)
     When I send a "DELETE" request to endpoint "/applicationRepeaters"
     Then The response status code should be 200

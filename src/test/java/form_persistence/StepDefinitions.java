@@ -5,6 +5,7 @@ import static org.junit.Assert.assertTrue;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.Date;
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -27,6 +28,7 @@ import com.mongodb.client.MongoClients;
 import com.mongodb.client.MongoCollection;
 import com.mongodb.client.MongoDatabase;
 import com.mongodb.client.model.Filters;
+import com.mongodb.client.model.Sorts;
 
 import DataCreate.DataCreate;
 import io.cucumber.java.After;
@@ -258,7 +260,11 @@ public class StepDefinitions {
 
             if (resolvedId != null) {
                 boolean looksLikeObjectId = resolvedId.matches("^[0-9a-fA-F]{24}$");
-
+                FindIterable<Document> docs = coll
+    	                .find()
+    	                .sort(Sorts.descending("_id"))
+    	                .limit(5);
+                
                 // fetch matched doc
                 FindIterable<Document> matched;
                 if (looksLikeObjectId) {
@@ -365,6 +371,131 @@ public class StepDefinitions {
         }
         
     }
+    
+//    public static void captureDbSnapshot(String inputId, String action, String collectionName) {
+//
+//        ExtentTest current = ExtentCucumberListener.getCurrentScenario();
+//        if (current == null) return;
+//
+//        if (action == null || action.trim().isEmpty()) action = "DB Snapshot";
+//
+//        if (collectionName == null || collectionName.trim().isEmpty()) {
+//            throw new RuntimeException("❌ Collection name must be provided.");
+//        }
+//
+//        String resolvedCollection = collectionName.trim();
+//        String resolvedId = null;
+//
+//        if (inputId != null && !inputId.trim().isEmpty() && !"AUTO".equalsIgnoreCase(inputId)) {
+//            resolvedId = inputId.trim();
+//        } else {
+//            try {
+//                java.lang.reflect.Method m = StepDefinitions.class.getDeclaredMethod("getSavedId");
+//                m.setAccessible(true);
+//                Object val = m.invoke(null);
+//                if (val != null) resolvedId = val.toString();
+//            } catch (Exception ignored) {}
+//        }
+//
+//        final String connectionUri = "mongodb://10.10.2.81:27017";
+//        final String databaseName = "form-persistence_piqa";
+//
+//        current.info("📁 Collection: " + resolvedCollection);
+//        current.info("🔎 Highlight ID: " + (resolvedId == null ? "(none)" : resolvedId));
+//        current.info("📌 Action: " + action);
+//
+//        try (MongoClient mongoClient = MongoClients.create(connectionUri)) {
+//
+//            MongoDatabase db = mongoClient.getDatabase(databaseName);
+//            MongoCollection<Document> coll = db.getCollection(resolvedCollection);
+//
+//            // ✅ Fetch latest 5 (newest first)
+//         // ✅ Fetch top 5 records sorted by _id (descending)
+//         // 🔥 Fetch latest 5 by _id (descending)
+//            List<Document> list = coll.find()
+//                    .sort(Sorts.descending("_id"))
+//                    .limit(5)
+//                    .into(new ArrayList<>());
+//
+//            if (list.isEmpty()) {
+//                current.warning("⚠️ No documents found.");
+//                return;
+//            }
+//
+//            // 🔥 Reverse so highest _id appears at BOTTOM
+//            Collections.reverse(list);
+//
+//            // Collect all keys
+//            Set<String> allKeys = new LinkedHashSet<>();
+//            for (Document d : list) {
+//                allKeys.addAll(d.keySet());
+//            }
+//
+//            StringBuilder html = new StringBuilder();
+//            html.append("<div style='font-family:Arial,Helvetica,sans-serif;font-size:12px;'>");
+//
+//            html.append("<style>")
+//                    .append("table.dbsnap{border-collapse:collapse;width:100%;}")
+//                    .append("table.dbsnap th{background:#efefef;padding:8px;text-align:left;}")
+//                    .append("table.dbsnap td{padding:8px;vertical-align:top;max-width:350px;word-wrap:break-word;}")
+//                    .append("table.dbsnap tr.highlight{background:#ccffcc;font-weight:bold;}")
+//                    .append("</style>");
+//
+//            html.append("<table class='dbsnap' border='1'>");
+//
+//            // Header
+//            html.append("<thead><tr>");
+//            for (String key : allKeys) {
+//                html.append("<th>").append(escapeHtml(key)).append("</th>");
+//            }
+//            html.append("</tr></thead>");
+//
+//            // Body
+//            html.append("<tbody>");
+//            for (Document doc : list) {
+//
+//                // ✅ Proper ObjectId handling
+//                String apiIdValue = null;
+//
+//                if (doc.containsKey("id")) {
+//                    apiIdValue = String.valueOf(doc.get("id"));
+//                }
+//
+//                if (doc.containsKey("_id")) {
+//                    Object idObj = doc.get("_id");
+//                    if (idObj instanceof ObjectId) {
+//                        apiIdValue = ((ObjectId) idObj).toHexString();
+//                    } else {
+//                        apiIdValue = String.valueOf(idObj);
+//                    }
+//                }
+//
+//                boolean highlight = resolvedId != null
+//                        && apiIdValue != null
+//                        && resolvedId.trim().equalsIgnoreCase(apiIdValue.trim());
+//
+//                html.append(highlight ? "<tr class='highlight'>" : "<tr>");
+//
+//                for (String key : allKeys) {
+//                    Object val = doc.getOrDefault(key, "");
+//                    html.append("<td>")
+//                            .append(escapeHtml(dbSnapshotValue(val)))
+//                            .append("</td>");
+//                }
+//
+//                html.append("</tr>");
+//            }
+//
+//            html.append("</tbody></table></div>");
+//
+//            current.info("🗄️ DB Snapshot (Latest 5 Records - Latest at Bottom):");
+//            current.info(html.toString());
+//
+//        } catch (Exception e) {
+//            current.warning("❌ DB snapshot error: " + e.getMessage());
+//            e.printStackTrace();
+//        }
+//    }
     
 
     // ---------------- step implementations ----------------

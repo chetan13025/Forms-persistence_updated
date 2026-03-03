@@ -39,13 +39,13 @@ Scenario: To verify that after DELETE request data should get removed from DataB
 When I send a "DELETE" request to endpoint "/applications"
 Then The response status code should be 204
 
-@Negative_for_Application
-Scenario: To verify that GET with ID correct data 
+@Negative_Scenarioes_for_Application_entity
+Scenario: To verify that GET with ID correct data (Which is  already deleted) 
 When I send a "GETWITHID" request to endpoint "/applications"
 Then The response status code should be 200
 
-@Negative_for_Application
-Scenario: To verify that after DELETE request data should get removed from DataBase
+@Negative_Scenarioes_for_Application_entity
+Scenario: To verify that after DELETE request data should get removed from DataBase (Which is  already deleted)
 When I send a "DELETE" request to endpoint "/applications"
 Then The response status code should be 204
 

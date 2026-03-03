@@ -1,7 +1,7 @@
 Feature: FormValue API testing
 
   @FormulaValue
-  Scenario: To verify that creating new FormulaValue
+  Scenario: To verify that after POST request new FormulaValue should create
     Given I generate request body using "generateFormulaValue"
     When I send a "POST" request to endpoint "/formulaValues"
     Then I capture DB snapshot for collection "formulaValue"
@@ -9,7 +9,7 @@ Feature: FormValue API testing
     Then Validate API DB for db "form-persistence_piqa" collection "formulaValue" excludingEverywhere "_class,_links.formulaValue.href,_links.self.href,valueId" excludeFromRequest "id,_id,deleted,createDate,lastUpdate"
 
   @FormulaValue
-  Scenario: To verify that Fetched all data
+  Scenario: To verify that GET requst Fetched all data
     When I send a "GETALL" request to endpoint "/formulaValues"
     Then The response status code should be 200
 
@@ -39,12 +39,12 @@ Feature: FormValue API testing
     When I send a "DELETE" request to endpoint "/formulaValues"
     Then The response status code should be 200
 
-  @Negative_for_FormulaValue
-  Scenario: To verify that GET with ID fetched correct data
+  @Negative_Scenarioes_for_FormulaValue_entity
+  Scenario: To verify that GET with ID fetched correct data (Which is  already deleted)
     When I send a "GETWITHID" request to endpoint "/formulaValues"
     Then The response status code should be 200
 
-  @Negative_for_FormulaValue
-  Scenario: To verify that after DELETE request data should get removed from DataBase
+  @Negative_Scenarioes_for_FormulaValue_entity
+  Scenario: To verify that after DELETE request data should get removed from DataBase (Which is  already deleted)
     When I send a "DELETE" request to endpoint "/formulaValues"
     Then The response status code should be 200

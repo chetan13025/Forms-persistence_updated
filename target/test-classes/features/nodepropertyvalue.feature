@@ -1,7 +1,7 @@
 Feature: NodePropertyValue API testing
 
   @NodePropertyValue
-  Scenario: To verify that creating new NodePropertyValue
+  Scenario: To verify that after POST new NodePropertyValue should create
     Given I generate request body using "generateNodePropertyValue"
     When I send a "POST" request to endpoint "/nodePropertyValues"
     Then I capture DB snapshot for collection "nodePropertyValue"
@@ -9,7 +9,7 @@ Feature: NodePropertyValue API testing
     Then Validate API DB for db "form-persistence_piqa" collection "nodePropertyValue" excludingEverywhere "_class,_links.nodePropertyValue.href,_links.self.href,generatedId,propertyValueId" excludeFromRequest "id,_id,deleted,createDate,lastUpdate"
 
   @NodePropertyValue
-  Scenario: To verify that fetched all data
+  Scenario: To verify that GET fetched all data
     When I send a "GETALL" request to endpoint "/nodePropertyValues"
     Then The response status code should be 200
 
@@ -39,12 +39,12 @@ Feature: NodePropertyValue API testing
     When I send a "DELETE" request to endpoint "/nodePropertyValues"
     Then The response status code should be 200
 
-  @Negative_for_NodePropertyValue
-  Scenario: To verify that GET with ID fetched Correct data
+  @Negative_Scenarioes_for_NodePropertyValue_entity
+  Scenario: To verify that GET with ID fetched Correct data (Which is  already deleted)
     When I send a "GETWITHID" request to endpoint "/nodePropertyValues"
     Then The response status code should be 200
 
-  @Negative_for_NodePropertyValue
-  Scenario: To verify that after DELETE request data should get removed from DataBase
+  @Negative_Scenarioes_for_NodePropertyValue_entity
+  Scenario: To verify that after DELETE request data should get removed from DataBase (Which is  already deleted)
     When I send a "DELETE" request to endpoint "/nodePropertyValues"
     Then The response status code should be 200

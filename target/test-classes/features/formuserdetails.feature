@@ -1,7 +1,7 @@
 Feature: FormUserDetails API testing
 
   @FormUserDetails
-  Scenario: To verify that creating new FormUserDetails
+  Scenario: To verify that after POST request new FormUserDetails
     Given I generate request body using "generateFormUserDetails"
     When I send a "POST" request to endpoint "/formUserDetails"
     Then I capture DB snapshot for collection "formUserDetail"
@@ -9,7 +9,7 @@ Feature: FormUserDetails API testing
     Then Validate API DB for db "form-persistence_piqa" collection "formUserDetail" excludingEverywhere "_class,_links.formUserDetail.href,_links.self.href,userid" excludeFromRequest "id,_id,deleted,createDate"
 
   @FormUserDetails
-  Scenario: To verify that fetched all data
+  Scenario: To verify that GET fetched all data
     When I send a "GETALL" request to endpoint "/formUserDetails"
     Then The response status code should be 200
 
@@ -39,12 +39,12 @@ Feature: FormUserDetails API testing
     When I send a "DELETE" request to endpoint "/formUserDetails"
     Then The response status code should be 200
 
-  @Negative_for_FormUserDetails
-  Scenario: To verify that GET with ID fetched correct data
+  @Negative_Scenarioes_for_FormUserDetails_entity
+  Scenario: To verify that GET with ID fetched correct data (Which is  already deleted)
     When I send a "GETWITHID" request to endpoint "/formUserDetails"
     Then The response status code should be 200
 
-  @Negative_for_FormUserDetails
-  Scenario: To verify that after DELETE request data should get removed form DataBase
+  @Negative_Scenarioes_for_FormUserDetails_entity
+  Scenario: To verify that after DELETE request data should get removed form DataBase (Which is  already deleted)
     When I send a "DELETE" request to endpoint "/formUserDetails"
     Then The response status code should be 200
