@@ -36,6 +36,7 @@ import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import io.restassured.response.Response;
+import net.schmizz.sshj.sftp.Response.StatusCode;
 import reports.ExtentCucumberListener;
 import validators.ApiDataValidator;
 
@@ -217,6 +218,7 @@ public class StepDefinitions {
 
     // ---------------- captureDbSnapshot ----------------
    
+    
     public static void captureDbSnapshot(String inputId, String action, String collectionName) {
         ExtentTest current = ExtentCucumberListener.getCurrentScenario();
         if (current == null) return;
@@ -260,11 +262,7 @@ public class StepDefinitions {
 
             if (resolvedId != null) {
                 boolean looksLikeObjectId = resolvedId.matches("^[0-9a-fA-F]{24}$");
-                FindIterable<Document> docs = coll
-    	                .find()
-    	                .sort(Sorts.descending("_id"))
-    	                .limit(5);
-                
+
                 // fetch matched doc
                 FindIterable<Document> matched;
                 if (looksLikeObjectId) {
@@ -372,8 +370,8 @@ public class StepDefinitions {
         
     }
     
+    
 //    public static void captureDbSnapshot(String inputId, String action, String collectionName) {
-//
 //        ExtentTest current = ExtentCucumberListener.getCurrentScenario();
 //        if (current == null) return;
 //
@@ -382,10 +380,9 @@ public class StepDefinitions {
 //        if (collectionName == null || collectionName.trim().isEmpty()) {
 //            throw new RuntimeException("❌ Collection name must be provided.");
 //        }
-//
 //        String resolvedCollection = collectionName.trim();
-//        String resolvedId = null;
 //
+//        String resolvedId = null;
 //        if (inputId != null && !inputId.trim().isEmpty() && !"AUTO".equalsIgnoreCase(inputId)) {
 //            resolvedId = inputId.trim();
 //        } else {
@@ -399,6 +396,7 @@ public class StepDefinitions {
 //
 //        final String connectionUri = "mongodb://10.10.2.81:27017";
 //        final String databaseName = "form-persistence_piqa";
+//        final int maxDocs = 5; // last 5 records
 //
 //        current.info("📁 Collection: " + resolvedCollection);
 //        current.info("🔎 Highlight ID: " + (resolvedId == null ? "(none)" : resolvedId));
@@ -409,86 +407,114 @@ public class StepDefinitions {
 //            MongoDatabase db = mongoClient.getDatabase(databaseName);
 //            MongoCollection<Document> coll = db.getCollection(resolvedCollection);
 //
-//            // ✅ Fetch latest 5 (newest first)
-//         // ✅ Fetch top 5 records sorted by _id (descending)
-//         // 🔥 Fetch latest 5 by _id (descending)
-//            List<Document> list = coll.find()
-//                    .sort(Sorts.descending("_id"))
-//                    .limit(5)
-//                    .into(new ArrayList<>());
+//            List<Document> matchedList = new ArrayList<>();
+//            List<Document> otherList = new ArrayList<>();
+//
+//            if (resolvedId != null) {
+//                boolean looksLikeObjectId = resolvedId.matches("^[0-9a-fA-F]{24}$");
+//
+//                FindIterable<Document> matched;
+//                if (looksLikeObjectId) {
+//                    try {
+//                        matched = coll.find(Filters.eq("_id", new ObjectId(resolvedId))).limit(1);
+//                    } catch (Exception e) {
+//                        matched = coll.find(Filters.eq("id", resolvedId)).limit(1);
+//                    }
+//                } else {
+//                    matched = coll.find(Filters.eq("id", resolvedId)).limit(1);
+//                }
+//
+//                for (Document d : matched) matchedList.add(d);
+//
+//                FindIterable<Document> others;
+//                if (looksLikeObjectId) {
+//                    try {
+//                        others = coll.find(Filters.not(Filters.eq("_id", new ObjectId(resolvedId))))
+//                                .sort(new Document("_id", -1))
+//                                .limit(maxDocs - matchedList.size());
+//                    } catch (Exception e) {
+//                        others = coll.find(Filters.not(Filters.eq("id", resolvedId)))
+//                                .sort(new Document("_id", -1))
+//                                .limit(maxDocs - matchedList.size());
+//                    }
+//                } else {
+//                    others = coll.find(Filters.not(Filters.eq("id", resolvedId)))
+//                            .sort(new Document("_id", -1))
+//                            .limit(maxDocs - matchedList.size());
+//                }
+//
+//                List<Document> temp = new ArrayList<>();
+//                for (Document d : others) temp.add(d);
+//                Collections.reverse(temp); // latest at bottom
+//                otherList.addAll(temp);
+//
+//            } else {
+//
+//                FindIterable<Document> docs = coll.find()
+//                        .sort(new Document("_id", -1))
+//                        .limit(maxDocs);
+//
+//                List<Document> temp = new ArrayList<>();
+//                for (Document d : docs) temp.add(d);
+//
+//                Collections.reverse(temp); // latest at bottom
+//                otherList.addAll(temp);
+//            }
+//
+//            List<Document> list = new ArrayList<>(otherList);
+//            for (Document d : matchedList) list.add(d);
 //
 //            if (list.isEmpty()) {
 //                current.warning("⚠️ No documents found.");
 //                return;
 //            }
 //
-//            // 🔥 Reverse so highest _id appears at BOTTOM
-//            Collections.reverse(list);
-//
-//            // Collect all keys
 //            Set<String> allKeys = new LinkedHashSet<>();
-//            for (Document d : list) {
-//                allKeys.addAll(d.keySet());
-//            }
+//            for (Document d : list) allKeys.addAll(d.keySet());
 //
 //            StringBuilder html = new StringBuilder();
 //            html.append("<div style='font-family:Arial,Helvetica,sans-serif;font-size:12px;'>");
 //
 //            html.append("<style>")
-//                    .append("table.dbsnap{border-collapse:collapse;width:100%;}")
-//                    .append("table.dbsnap th{background:#efefef;padding:8px;text-align:left;}")
-//                    .append("table.dbsnap td{padding:8px;vertical-align:top;max-width:350px;word-wrap:break-word;}")
-//                    .append("table.dbsnap tr.highlight{background:#ccffcc;font-weight:bold;}")
-//                    .append("</style>");
+//                .append("table.dbsnap{border-collapse:collapse;width:100%;}")
+//                .append("table.dbsnap th{background:#efefef;padding:8px;text-align:left;")
+//                .append("vertical-align:top;white-space:nowrap;word-wrap:normal;}")
+//                .append("table.dbsnap td{padding:8px;vertical-align:top;white-space:normal;")
+//                .append("word-wrap:break-word;max-width:350px;}")
+//                .append("table.dbsnap tr.highlight{background:#ccffcc;font-weight:bold;}")
+//                .append("</style>");
 //
-//            html.append("<table class='dbsnap' border='1'>");
+//            html.append("<table class='dbsnap' border='1' cellpadding='0' cellspacing='0'>");
 //
-//            // Header
 //            html.append("<thead><tr>");
 //            for (String key : allKeys) {
 //                html.append("<th>").append(escapeHtml(key)).append("</th>");
 //            }
 //            html.append("</tr></thead>");
 //
-//            // Body
 //            html.append("<tbody>");
 //            for (Document doc : list) {
 //
-//                // ✅ Proper ObjectId handling
 //                String apiIdValue = null;
-//
 //                if (doc.containsKey("id")) {
-//                    apiIdValue = String.valueOf(doc.get("id"));
+//                    apiIdValue = normalizeValue(doc.get("id"));
+//                } else if (doc.containsKey("_id")) {
+//                    apiIdValue = normalizeValue(doc.get("_id"));
 //                }
 //
-//                if (doc.containsKey("_id")) {
-//                    Object idObj = doc.get("_id");
-//                    if (idObj instanceof ObjectId) {
-//                        apiIdValue = ((ObjectId) idObj).toHexString();
-//                    } else {
-//                        apiIdValue = String.valueOf(idObj);
-//                    }
-//                }
-//
-//                boolean highlight = resolvedId != null
-//                        && apiIdValue != null
-//                        && resolvedId.trim().equalsIgnoreCase(apiIdValue.trim());
-//
+//                boolean highlight = resolvedId != null && resolvedId.equals(apiIdValue);
 //                html.append(highlight ? "<tr class='highlight'>" : "<tr>");
 //
 //                for (String key : allKeys) {
 //                    Object val = doc.getOrDefault(key, "");
-//                    html.append("<td>")
-//                            .append(escapeHtml(dbSnapshotValue(val)))
-//                            .append("</td>");
+//                    html.append("<td>").append(escapeHtml(dbSnapshotValue(val))).append("</td>");
 //                }
-//
 //                html.append("</tr>");
 //            }
 //
 //            html.append("</tbody></table></div>");
 //
-//            current.info("🗄️ DB Snapshot (Latest 5 Records - Latest at Bottom):");
+//            current.info("🗄️ DB Snapshot:");
 //            current.info(html.toString());
 //
 //        } catch (Exception e) {
@@ -496,6 +522,7 @@ public class StepDefinitions {
 //            e.printStackTrace();
 //        }
 //    }
+
     
 
     // ---------------- step implementations ----------------
@@ -632,7 +659,10 @@ public class StepDefinitions {
     @Then("I capture DB snapshot for collection {string}")
     public void formGuidance(String collectionName) {
         // pass explicit saved id from ThreadLocal (may be null)
+    	
+    	if (response.getStatusCode()==201 || response.getStatusCode() == 200) {
         captureDbSnapshot(getSavedId(), "After API Call", collectionName);
+    	}
     }
 
     @Then("The response status code should be {int}")
